@@ -1,0 +1,57 @@
+/** 자모별 우즈벡어 발음 설명. Claude가 쓴 초안이므로 우즈벡어 원어민의 검수가 필요하다. */
+export const CHO_TIP: Record<string, string> = {
+  ㄱ: "“g” va “k” orasidagi tovush. Nafas kuchsiz chiqadi.",
+  ㄲ: "Tomoqni siqib, nafas chiqarmasdan aytiladi. Qattiq va qisqa “k”.",
+  ㄴ: "Oʻzbekcha “n” kabi.",
+  ㄷ: "“d” va “t” orasidagi tovush. Nafas kuchsiz chiqadi.",
+  ㄸ: "Tomoqni siqib, nafas chiqarmasdan aytiladi. Qattiq va qisqa “t”.",
+  ㄹ: "Til uchi tanglayga bir marta yengil tegadi. Oʻzbekcha “r” dan qisqaroq, titramaydi.",
+  ㅁ: "Oʻzbekcha “m” kabi.",
+  ㅂ: "“b” va “p” orasidagi tovush. Nafas kuchsiz chiqadi.",
+  ㅃ: "Lab va tomoqni siqib, nafas chiqarmasdan aytiladi. Qattiq va qisqa “p”.",
+  ㅅ: "Yengil “s”. {ㅣ} oldida “sh” ga yaqinlashadi: {시}.",
+  ㅆ: "Tomoqni siqib, kuchli “s” aytiladi.",
+  ㅇ: "Boʻgʻin boshida oʻqilmaydi, faqat unli eshitiladi.",
+  ㅈ: "“j” va “ch” orasidagi tovush. Nafas kuchsiz chiqadi.",
+  ㅉ: "Tomoqni siqib, nafas chiqarmasdan aytiladi. Qattiq va qisqa “ch”.",
+  ㅊ: "“ch” kabi, lekin nafas kuchli chiqadi.",
+  ㅋ: "“k” kabi, lekin nafas kuchli chiqadi.",
+  ㅌ: "“t” kabi, lekin nafas kuchli chiqadi.",
+  ㅍ: "“p” kabi, lekin nafas kuchli chiqadi. “f” emas.",
+  ㅎ: "Yumshoq “h” kabi. “x” emas.",
+};
+
+export const JUNG_TIP: Record<string, string> = {
+  ㅏ: "“a” kabi, lekin ogʻiz kattaroq ochiladi.",
+  ㅐ: "Keng “e”. Hozir {ㅔ} bilan deyarli bir xil eshitiladi.",
+  ㅑ: "“ya” kabi.",
+  ㅒ: "“ye” kabi. {ㅖ} bilan deyarli bir xil.",
+  ㅓ: "Ogʻiz yarim ochiq, lablar yumaloqlanmaydi. Oʻzbekcha “o” ga yaqin. {ㅗ} bilan adashtirmang.",
+  ㅔ: "“e” kabi.",
+  ㅕ: "Qisqa “y” va {ㅓ}. Lablar yumaloqlanmaydi.",
+  ㅖ: "“ye” kabi.",
+  ㅗ: "“oʻ” kabi. Lablar yumaloqlanib, oldinga choʻziladi.",
+  ㅘ: "{ㅗ} dan {ㅏ} ga tez oʻtiladi.",
+  ㅙ: "{ㅗ} dan {ㅐ} ga tez oʻtiladi.",
+  ㅚ: "Hozir koʻpincha {ㅞ} kabi aytiladi.",
+  ㅛ: "Qisqa “y” va {ㅗ}: “yoʻ”.",
+  ㅜ: "“u” kabi. Lablar yumaloq.",
+  ㅝ: "{ㅜ} dan {ㅓ} ga tez oʻtiladi.",
+  ㅞ: "{ㅜ} dan {ㅔ} ga tez oʻtiladi.",
+  ㅟ: "{ㅜ} dan {ㅣ} ga tez oʻtiladi.",
+  ㅠ: "“yu” kabi.",
+  ㅡ: "Tishlar yaqin, lablar ikki yonga tortiladi. Rus tilidagi “ы” ga yaqin. {ㅜ} bilan adashtirmang.",
+  ㅢ: "{ㅡ} dan {ㅣ} ga tez oʻtiladi.",
+  ㅣ: "Choʻziqroq “i”. Lablar ikki yonga tortiladi.",
+};
+
+/** 일곱 가지 받침 소리 */
+export const JONG_TIP: Record<string, string> = {
+  ㄱ: "Til orqasi tomoqni yopadi va tovush shu zahoti toʻxtaydi. “k” dan keyin nafas chiqmaydi.",
+  ㄴ: "“n” kabi. Til uchi yuqori tishlar orqasida qoladi.",
+  ㄷ: "Til uchi yuqori tishlar orqasida toʻxtaydi. “t” dan keyin nafas chiqmaydi.",
+  ㄹ: "“l” ga yaqin. Til uchi tanglayga tegib turadi.",
+  ㅁ: "“m” kabi. Oxirida lablar yopiladi.",
+  ㅂ: "Lablar yopiladi va tovush shu zahoti toʻxtaydi. “p” dan keyin nafas chiqmaydi.",
+  ㅇ: "“tong”, “ming” soʻzlaridagi “ng” kabi.",
+};
