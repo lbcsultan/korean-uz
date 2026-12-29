@@ -24,9 +24,11 @@ export function chooseVoice(korean: SpeechSynthesisVoice[], saved: string | null
 
 /**
  * 기기 음성의 빠르기. 한 글자는 금방 지나가 알아듣기 어려우므로 더 느리게, 길게 읽는다.
+ * 구글 음성은 한 글자도 또렷하고 늦추면 오히려 어색하므로 보통보다 느리게 하지 않는다.
  * 0.5보다 느리면 소리가 뭉개지거나 기기가 받아 주지 않을 수 있어 거기까지만 늦춘다.
  */
-export const rateOf = (text: string, rate = 1) => (text.replace(/[^가-힣]/g, "").length === 1 ? Math.max(0.5, rate * 0.6) : rate);
+export const rateOf = (text: string, rate = 1, v?: SpeechSynthesisVoice | null) =>
+  text.replace(/[^가-힣]/g, "").length !== 1 ? rate : v && isGoogle(v) ? Math.max(1, rate) : Math.max(0.5, rate * 0.6);
 
 let recordings: Record<string, string> | null = null;
 let voice: SpeechSynthesisVoice | null = null;
@@ -143,7 +145,7 @@ export function speak(text: string, rate = 1): Promise<void> {
         const u = new SpeechSynthesisUtterance(text);
         u.voice = v;
         u.lang = "ko-KR";
-        u.rate = rateOf(text, rate);
+        u.rate = rateOf(text, rate, v);
         u.onend = finish;
         u.onerror = () => {
           // 인터넷 음성이 실패하면 기기 음성으로 한 번 더 읽는다

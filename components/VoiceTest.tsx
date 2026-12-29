@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { isGoogle, isKorean, rateOf, setVoice, useVoice } from "@/lib/speech";
 import { T, U } from "./T";
 
+/** 화면에 보일 이름. 크롬이 붙인 "Google 한국의"는 어색하므로 바꾸어 보인다. */
+const nameOf = (v: SpeechSynthesisVoice) => (isGoogle(v) ? "Google 한국어" : v.name);
+
 type Heard = "yes" | "no" | null;
 const SAMPLE = "안녕하세요. 한국어를 배워요.";
 /** 한 글자씩 들어 볼 글자. 헷갈리기 쉬운 것끼리 */
@@ -49,13 +52,13 @@ export function VoiceTest() {
   function test(voice?: SpeechSynthesisVoice, texts = [SAMPLE]) {
     const synth = window.speechSynthesis;
     synth.cancel();
-    const name = voice?.name ?? "faqat koreys tili";
+    const name = (voice && nameOf(voice)) ?? "faqat koreys tili";
     setHeard(null);
     setLog(`${name}: javob yoʻq`);
     for (const text of texts) {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "ko-KR";
-      u.rate = rateOf(text);
+      u.rate = rateOf(text, 1, voice);
       if (voice) u.voice = voice;
       u.onstart = () => setLog(`${name}: boshlandi`);
       u.onend = () => setLog(`${name}: oʻqib boʻldi`);
@@ -67,7 +70,7 @@ export function VoiceTest() {
   const report = [
     `Qurilma: ${os} / ${browser}`,
     `Ovoz funksiyasi: ${env.supported ? "bor" : "yoʻq"}`,
-    `Ovozlar soni: ${voices.length}, koreyscha: ${korean.map((v) => `${v.name}${v.localService ? "" : " (internet bilan)"}`).join(", ") || "yoʻq"}`,
+    `Ovozlar soni: ${voices.length}, koreyscha: ${korean.map((v) => `${nameOf(v)}${v.localService ? "" : " (internet bilan)"}`).join(", ") || "yoʻq"}`,
     `Sinov: ${log || "sinab koʻrilmadi"}`,
     `Koreyscha eshitildi: ${heard === "yes" ? "ha" : heard === "no" ? "yoʻq" : "javob berilmadi"}`,
     `UA: ${env.ua}`,
@@ -95,7 +98,7 @@ export function VoiceTest() {
           <p lang="ko" className="text-xl">{SAMPLE}</p>
           {korean.map((v) => (
             <div key={v.voiceURI + v.name} className="space-y-2 rounded-2xl border border-line bg-card p-3">
-              <p className="font-bold">{v.name}{!v.localService && <span className="text-sm font-normal text-ink-3"> · <T ko="인터넷 필요" uz="internet kerak" /></span>}</p>
+              <p className="font-bold">{nameOf(v)}{!v.localService && <span className="text-sm font-normal text-ink-3"> · <T ko="인터넷 필요" uz="internet kerak" /></span>}</p>
               <div className="grid gap-2 sm:grid-cols-3">
                 <Play onClick={() => test(v)}>🔊 <T ko="문장" uz="Gap" /></Play>
                 <Play onClick={() => test(v, LETTERS)}>🔊 <T ko="한 글자씩" uz="Bittalab" /> <span lang="ko">{LETTERS.join(" ")}</span></Play>
