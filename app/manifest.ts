@@ -16,10 +16,11 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#f6f8f7",
     theme_color: "#0b668c",
     categories: ["education"],
+    // 그림을 바꾸면 v 의 숫자를 올린다. 주소가 달라져야 이미 설치한 앱의 아이콘도 바뀐다.
     icons: [
-      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-      { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/icons/icon-192.png?v=2", sizes: "192x192", type: "image/png" },
+      { src: "/icons/icon-512.png?v=2", sizes: "512x512", type: "image/png" },
+      { src: "/icons/maskable-512.png?v=2", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }
