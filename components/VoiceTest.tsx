@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isKorean, rateOf, setVoice, useVoice } from "@/lib/speech";
+import { isGoogle, isKorean, rateOf, setVoice, useVoice } from "@/lib/speech";
 import { T, U } from "./T";
 
 type Heard = "yes" | "no" | null;
@@ -44,7 +44,7 @@ export function VoiceTest() {
 
   if (!env) return <p className="text-ink-3"><U t="Tekshirilmoqda…" /></p>;
   const { inApp, os, browser } = whereAmI(env.ua);
-  const korean = voices.filter(isKorean);
+  const korean = voices.filter(isKorean).sort((a, b) => Number(isGoogle(b)) - Number(isGoogle(a)));
 
   function test(voice?: SpeechSynthesisVoice, texts = [SAMPLE]) {
     const synth = window.speechSynthesis;

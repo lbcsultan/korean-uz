@@ -13,6 +13,15 @@ export type Source = "loading" | "recording" | "voice" | "none";
 const VOICE_KEY = "korean-uz.voice.v1";
 export const isKorean = (v: SpeechSynthesisVoice) => /^kor?([-_]|$)/i.test(v.lang);
 
+/** 크롬이 주는 구글 한국어 음성("Google 한국의"). 인터넷이 있어야 소리가 난다. */
+export const isGoogle = (v: SpeechSynthesisVoice) => /^google/i.test(v.name);
+
+/** 쓸 음성: 학습자가 고른 것, 구글, 목록의 첫 음성 차례. 인터넷이 끊겼으면 기기에 들어 있는 음성을 먼저 찾는다. */
+export function chooseVoice(korean: SpeechSynthesisVoice[], saved: string | null, online = true): SpeechSynthesisVoice | null {
+  const best = korean.find((v) => v.voiceURI === saved) ?? korean.find(isGoogle) ?? korean[0] ?? null;
+  return online || best?.localService ? best : (korean.find((v) => v.localService) ?? best);
+}
+
 /**
  * 기기 음성의 빠르기. 한 글자는 금방 지나가 알아듣기 어려우므로 더 느리게, 길게 읽는다.
  * 0.5보다 느리면 소리가 뭉개지거나 기기가 받아 주지 않을 수 있어 거기까지만 늦춘다.
@@ -21,6 +30,9 @@ export const rateOf = (text: string, rate = 1) => (text.replace(/[^가-힣]/g, "
 
 let recordings: Record<string, string> | null = null;
 let voice: SpeechSynthesisVoice | null = null;
+let korean: SpeechSynthesisVoice[] = [];
+/** 학습자가 직접 고른 음성 */
+let saved: string | null = null;
 let voicesDone = false;
 let started = false;
 const listeners = new Set<() => void>();
@@ -42,14 +54,13 @@ function start() {
     return;
   }
   const pick = () => {
-    const korean = synth.getVoices().filter(isKorean);
-    let saved: string | null = null;
+    korean = synth.getVoices().filter(isKorean);
     try {
-      saved = localStorage.getItem(VOICE_KEY);
+      saved = localStorage.getItem(VOICE_KEY) ?? saved;
     } catch {
       // 저장소를 막아 둔 브라우저에서는 이번 화면에서만 기억한다
     }
-    voice = korean.find((v) => v.voiceURI === saved) ?? korean.find((v) => v.voiceURI === voice?.voiceURI) ?? korean[0] ?? null;
+    voice = chooseVoice(korean, saved);
     if (voice) voicesDone = true;
     emit();
   };
@@ -84,6 +95,7 @@ export const useVoice = () => useSyncExternalStore(subscribe, () => voice?.voice
 /** 앱이 쓸 기기 음성을 고른다 */
 export function setVoice(v: SpeechSynthesisVoice) {
   voice = v;
+  saved = v.voiceURI;
   try {
     localStorage.setItem(VOICE_KEY, v.voiceURI);
   } catch {
@@ -127,14 +139,22 @@ export function speak(text: string, rate = 1): Promise<void> {
       cancel = () => a.pause();
       a.play().catch(finish);
     } else if (source === "voice") {
-      const u = new SpeechSynthesisUtterance(text);
-      u.voice = voice;
-      u.lang = "ko-KR";
-      u.rate = rateOf(text, rate);
-      u.onend = finish;
-      u.onerror = finish;
+      const say = (v: SpeechSynthesisVoice | null) => {
+        const u = new SpeechSynthesisUtterance(text);
+        u.voice = v;
+        u.lang = "ko-KR";
+        u.rate = rateOf(text, rate);
+        u.onend = finish;
+        u.onerror = () => {
+          // 인터넷 음성이 실패하면 기기 음성으로 한 번 더 읽는다
+          const local = v?.localService ? null : chooseVoice(korean, null, false);
+          if (!done && local?.localService) say(local);
+          else finish();
+        };
+        window.speechSynthesis.speak(u);
+      };
       cancel = () => window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(u);
+      say(chooseVoice(korean, saved, navigator.onLine));
     } else {
       clearTimeout(timer);
       timer = setTimeout(finish, budget);
